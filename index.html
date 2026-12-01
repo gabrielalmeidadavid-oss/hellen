@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hellen × Hunter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Caveat:wght@500;700&display=swap">
+<style>
+:root{--bg:#050f0a;--bg2:#12402f;--nen:#5cff9d;--gold:#e6c25a;--ink:#0a1a12;--tx:#d3f5e0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(110% 80% at 50% 0%,var(--bg2),var(--bg) 75%);color:var(--tx);font-family:"Chakra Petch",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body.shake{animation:shake .45s}
+@keyframes shake{10%{transform:translate(-9px,5px)}30%{transform:translate(8px,-7px)}50%{transform:translate(-6px,-4px)}70%{transform:translate(5px,6px)}90%{transform:translate(-2px,2px)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.sc{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(24px,env(safe-area-inset-top)) 20px 28px;text-align:center;opacity:0;visibility:hidden;transform:scale(1.08);filter:blur(10px);transition:opacity .7s,visibility .7s,transform .7s,filter .7s;overflow-y:auto}
+.sc.on{opacity:1;visibility:visible;transform:none;filter:none}
+h1,h2{font-weight:700;margin:0;color:var(--gold);text-shadow:0 0 26px #5cff9d66;line-height:1.05}
+h2{font-size:clamp(1.5rem,7vw,2.2rem)}
+.sub{margin:0;font-size:.95rem;color:#9fcfb3;max-width:32ch}
+button{font:inherit;font-weight:700;font-size:1rem;padding:14px 30px;border-radius:999px;border:2px solid var(--gold);background:#e6c25a22;color:var(--gold);cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s,box-shadow .2s;touch-action:manipulation;box-shadow:0 0 24px #e6c25a33}
+button:hover{background:#e6c25a44;box-shadow:0 0 40px #e6c25a88}button:active{transform:scale(.94)}
+button:focus-visible{outline:3px solid var(--nen);outline-offset:3px}
+#mute{position:fixed;z-index:5;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:42px;height:42px;padding:0;font-size:1.1rem}
+/* título */
+.emb{position:absolute;left:50%;top:50%;width:min(100vw,500px);translate:-50% -50%;opacity:.5;pointer-events:none;z-index:0}
+.emb polygon{fill:none;stroke:#5cff9d;stroke-width:.8;filter:drop-shadow(0 0 3px #5cff9d)}
+.emb .r2 polygon{stroke:var(--gold)}
+.emb g{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+.emb .r2{animation-duration:28s;animation-direction:reverse}.emb .r3{animation-duration:20s}
+.emb .st{fill:#e6c25a22;stroke:var(--gold);stroke-width:.6}
+#s0>*:not(.emb){position:relative;z-index:1}
+.nm{display:flex;font-size:clamp(3.2rem,17vw,5.6rem);font-weight:700;color:#fff;text-shadow:0 0 18px #5cff9d,0 0 60px #5cff9d99;animation:gli 4s 2.6s infinite}
+.nm span{display:inline-block;animation:slam .75s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.12s + .3s)}
+@keyframes slam{from{opacity:0;transform:translateY(-70px) scale(2.4);filter:blur(14px)}}
+@keyframes gli{0%,93%,100%{text-shadow:0 0 18px #5cff9d,0 0 60px #5cff9d99;translate:0}94%{text-shadow:-4px 0 #00f0ff,4px 0 #ff2a6d;translate:3px 0}96%{text-shadow:4px 0 #00f0ff,-4px 0 #ff2a6d;translate:-3px 0}}
+.hn{font-size:clamp(2rem,11vw,3.4rem);font-weight:700;letter-spacing:.22em;margin-right:-.22em;color:transparent;-webkit-text-stroke:2px var(--gold);animation:fade 1s 1.4s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.x{font-size:clamp(2.2rem,11vw,3.6rem);color:var(--gold);display:inline-block;line-height:1;text-shadow:0 0 24px var(--gold);animation:xin 1s .9s both,spin 6s 1.9s linear infinite}
+@keyframes xin{from{opacity:0;transform:rotate(-360deg) scale(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#s0 .sub,#go{animation:fade 1s 1.9s both}
+#s0{gap:22px}
+/* contagem */
+#cn{padding:14px 0;font-size:clamp(7rem,42vw,12rem);font-weight:700;color:#fff;line-height:1;text-shadow:0 0 40px var(--nen),0 0 100px var(--nen)}
+#cn.pop{animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(3);opacity:0}}
+/* copo */
+#cupb{background:none;border:0;padding:0;box-shadow:none;width:min(56vw,210px);cursor:pointer;position:relative}
+#cupb svg{overflow:visible;animation:bob 2.6s ease-in-out infinite}
+#cupb:hover{background:none;box-shadow:none}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#lf{transform-origin:100px 78px;transform-box:view-box;transform:scale(.45);transition:transform 1.6s cubic-bezier(.3,1.4,.5,1),fill 1s}
+#wt{transition:fill 1s}
+#cupb.open{filter:drop-shadow(0 0 30px #5cff9d)}#cupb.open svg{animation:none}
+#cupb.open #lf{transform:scale(1.9) rotate(10deg);fill:#d9ffa8}
+#cupb.open #wt{fill:#5cff9dcc}
+/* ficha de Nen */
+#nen{width:min(92vw,360px);overflow:visible}
+#nen .g{fill:none;stroke:#5cff9d44;stroke-width:1}
+#nen text{fill:var(--tx);font:700 12px "Chakra Petch";text-anchor:middle}
+#nen .v{fill:var(--gold);font-size:14px}
+#poly{fill:#5cff9d55;stroke:var(--nen);stroke-width:2.5;filter:drop-shadow(0 0 10px #5cff9d)}
+/* carta */
+.glass{width:min(92vw,420px);height:min(58vh,430px);overflow-y:auto;text-align:left;padding:22px;border-radius:16px;background:#5cff9d12;border:1px solid #5cff9d55;backdrop-filter:blur(14px);box-shadow:0 20px 60px #000a,0 0 30px #5cff9d22}
+.glass p{margin:0 0 14px;font-family:Caveat,cursive;font-weight:500;font-size:1.4rem;line-height:1.25;color:#e4fbea}
+.glass p.sg{margin:0;color:var(--gold);font-weight:700}
+.cur::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* licença */
+.lw{position:relative;width:min(88vw,330px)}
+.lic{text-align:left;padding:18px;border-radius:16px;background:linear-gradient(150deg,#1f6148,#0d2e22);border:2px solid var(--gold);box-shadow:0 0 50px #5cff9d44,inset 0 0 0 5px #0d2e22,inset 0 0 0 6px #e6c25a88;position:relative;overflow:hidden;transform:scale(.4) rotate(-12deg);opacity:0;transition:transform .9s cubic-bezier(.2,1.5,.4,1),opacity .4s}
+.lw.in .lic{transform:none;opacity:1}
+.lic::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff44 50%,transparent 60%);transform:translateX(-120%);animation:shine 3.5s 1.5s infinite}
+@keyframes shine{to{transform:translateX(120%)}}
+.lic .t{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:700}
+.lic .n{font-size:2.4rem;font-weight:700;margin:12px 0 8px;text-shadow:0 0 20px #5cff9d88}
+.lic dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0 0 40px;font-size:.85rem}
+.lic dt{color:#8dc4a3}.lic dd{margin:0;font-weight:700}
+#stamp{position:absolute;right:14px;bottom:12px;border:3px solid var(--nen);color:var(--nen);padding:4px 12px;border-radius:8px;font-weight:700;font-size:1.3rem;transform:rotate(-14deg) scale(3.4);opacity:0;transition:transform .25s cubic-bezier(.5,1.8,.5,1),opacity .1s;text-shadow:0 0 14px #5cff9d}
+#stamp.hit{transform:rotate(-14deg) scale(1);opacity:1}
+.ch{position:absolute;left:-6px;top:-6px;pointer-events:none;overflow:visible}
+.ch rect{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 6px var(--gold))}
+.lw.in .ch rect{animation:draw 1.6s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#fin{font-size:clamp(2rem,10vw,3.4rem);min-height:1.2em}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<button id="mute" type="button" aria-label="Som ligado" hidden>🔊</button>
+
+<section class="sc on" id="s0">
+  <svg class="emb" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="r1"><polygon points="100,5 182,52.5 182,147.5 100,195 18,147.5 18,52.5"/></g>
+    <g class="r2"><polygon points="100,22 167,61 167,139 100,178 33,139 33,61"/></g>
+    <g class="r3"><polygon points="100,40 152,70 152,130 100,160 48,130 48,70"/></g>
+    <path class="st" d="M100 62l10 22 24 3-18 16 6 24-22-12-22 12 6-24-18-16 24-3z"/>
+  </svg>
+  <p class="sub">convocação oficial</p>
+  <div class="nm" role="img" aria-label="Hellen"><span style="--i:0">H</span><span style="--i:1">E</span><span style="--i:2">L</span><span style="--i:3">L</span><span style="--i:4">E</span><span style="--i:5">N</span></div>
+  <span class="x" aria-hidden="true">×</span>
+  <div class="hn">HUNTER</div>
+  <p class="sub">Exame de aniversário: fase final</p>
+  <button id="go" type="button">Entrar no exame</button>
+</section>
+
+<section class="sc" id="s1"><p class="sub">prepare-se</p><div id="cn">3</div></section>
+
+<section class="sc" id="s2">
+  <h2>Teste de Nen</h2>
+  <button id="cupb" type="button" aria-label="Colocar as mãos no copo">
+    <svg viewBox="0 0 200 220"><path d="M45 40h110l-14 150a12 12 0 0 1-12 11H71a12 12 0 0 1-12-11z" fill="#ffffff10" stroke="#9fe8c0" stroke-width="3"/><path id="wt" d="M52 78h96l-10 112a10 10 0 0 1-10 9H72a10 10 0 0 1-10-9z" fill="#2fbf8a55"/><path id="lf" d="M100 78C78 62 80 38 100 26C120 38 122 62 100 78Z" fill="#5cff9d"/></svg>
+  </button>
+  <p class="sub" id="hint">Toque no copo para liberar seu Nen</p>
+</section>
+
+<section class="sc" id="s3">
+  <h2>Ficha de Nen da Hellen</h2>
+  <svg id="nen" viewBox="-30 -10 360 320" aria-label="Gráfico hexagonal de Nen">
+    <g id="grid"></g><g id="lab"></g>
+    <polygon id="poly" points="150,150 150,150 150,150 150,150 150,150 150,150"/>
+  </svg>
+  <p class="sub" id="nt">Medindo seu Nen…</p>
+  <button data-next="4" type="button" id="b3" style="opacity:0;pointer-events:none">Ler a carta do exame</button>
+</section>
+
+<section class="sc" id="s4">
+  <h2>Carta do Exame</h2>
+  <div class="glass" id="lt"></div>
+  <button data-next="5" type="button" id="b4" style="opacity:0;pointer-events:none">Receber a licença</button>
+</section>
+
+<section class="sc" id="s5">
+  <h1 id="fin"></h1>
+  <div class="lw" id="lw">
+    <svg class="ch" id="ch" aria-hidden="true"><rect rx="22" pathLength="100"/></svg>
+    <div class="lic">
+      <div class="t"><svg viewBox="0 0 60 60" width="34" height="34" aria-hidden="true"><polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" fill="none" stroke="#e6c25a" stroke-width="3"/><path d="M30 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#e6c25a"/></svg><span>Licença Hunter</span></div>
+      <div class="n">Hellen</div>
+      <dl><dt>Categoria</dt><dd>Amiga rara</dd><dt>Nível de Nen</dt><dd>Máximo</dd><dt>Idade</dt><dd>+1 ano de aventura</dd><dt>Validade</dt><dd>Para sempre</dd></dl>
+      <div id="stamp">Aprovada</div>
+    </div>
+  </div>
+  <p class="sub" style="color:var(--gold)">Sempre juntos nessa jornada. 💚</p>
+  <button id="re" type="button">Refazer o exame</button>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- som sintetizado ---------- */
+let AC,M,muted=false;
+function au(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=.5;M.connect(AC.destination)}if(AC.state==='suspended')AC.resume()}
+function tone(f,t,d,ty,v,sl){if(!AC||muted)return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=ty||'sine';o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(sl,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.15,s+.012);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(M);o.start(s);o.stop(s+d+.05)}
+function noise(d,f0,f1,v){if(!AC||muted)return;const n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(M);s.start()}
+const tick=()=>tone(1500+Math.random()*300,0,.05,'triangle',.03);
+const chime=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.1,1,'sine',.14));
+const thump=()=>{tone(120,0,.5,'sine',.55,34);noise(.2,900,90,.3)};
+const whoosh=()=>noise(.8,250,3500,.25);
+const zap=()=>{noise(.25,6000,500,.35);tone(1800,0,.2,'sawtooth',.1,150)};
+function pad(){[130.8,196,246.9].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter();o.frequency.value=f*(1+i*.002);l.type='lowpass';l.frequency.value=500;g.gain.value=.05;o.connect(l);l.connect(g);g.connect(M);o.start()})}
+function melody(){const N={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
+  [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2]]
+  .reduce((t,[n,b])=>{const d=b*.42;tone(N[n],t,d*1.4,'triangle',.15);tone(N[n]*2,t,d,'sine',.04);return t+d},.3)}
+$('#mute').onclick=e=>{muted=!muted;M.gain.value=muted?0:.5;e.target.textContent=muted?'🔇':'🔊'};
+
+/* ---------- efeitos em canvas ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,A=[],P=[],R=[],BL=[],fl=0,scene=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+addEventListener('resize',rs);rs();
+const GL=['♠','♥','♦','♣'];
+function sparks(x,y,n){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,s=1+Math.random()*7;P.push({k:0,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,l:1,c:['92,255,157','230,194,90','255,255,255'][i%3]})}}
+function cards(x,y,n){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,s=3+Math.random()*9;P.push({k:1,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,l:1,r:Math.random()*6,vr:(Math.random()-.5)*.4,g:GL[i%4]})}}
+function ring(x,y,c){R.push({x,y,r:10,l:1,c:c||'92,255,157'})}
+function bolt(x1,y1,x2,y2){if(RM)return;const pts=[[x1,y1]],n=14;for(let i=1;i<n;i++){const t=i/n;pts.push([x1+(x2-x1)*t+(Math.random()-.5)*70,y1+(y2-y1)*t+(Math.random()-.5)*30])}pts.push([x2,y2]);BL.push({pts,l:1});fl=.55;zap()}
+function shake(){if(RM)return;document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake')}
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  if(fl>0){cx.fillStyle='rgba(190,225,255,'+fl*.55+')';cx.fillRect(0,0,W,H);fl-=.06}
+  if(!RM&&Math.random()<.45&&A.length<150)A.push({x:Math.random()*W,y:H+8,vx:(Math.random()-.5)*.5,vy:-.5-Math.random()*1.1,r:1+Math.random()*2.4,l:1});
+  if(!RM&&scene===0&&Math.random()<.05)P.push({k:1,x:Math.random()*W,y:-20,vx:(Math.random()-.5),vy:1.5+Math.random()*2,l:1.6,r:Math.random()*6,vr:(Math.random()-.5)*.1,g:GL[(Math.random()*4)|0],f:.4});
+  for(let i=A.length-1;i>=0;i--){const p=A[i];p.x+=p.vx;p.y+=p.vy;p.l-=.0035;if(p.l<=0||p.y<-10){A.splice(i,1);continue}cx.fillStyle='rgba(92,255,157,'+p.l*.7+')';cx.shadowBlur=14;cx.shadowColor='#5cff9d';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+  cx.shadowBlur=0;
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.k){p.r+=p.vr;if(!p.f)p.vy+=.18;p.l-=p.f?.0035:.011}else{p.vy+=.08;p.l-=.015}
+    if(p.l<=0||p.y>H+30){P.splice(i,1);continue}
+    if(p.k){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l)*(p.f?.55:1);cx.fillStyle='#f8f4ea';cx.fillRect(-9,-13,18,26);cx.fillStyle=p.g==='♥'||p.g==='♦'?'#d8294c':'#161616';cx.font='bold 14px sans-serif';cx.textAlign='center';cx.fillText(p.g,0,5);cx.restore()}
+    else{cx.fillStyle='rgba('+p.c+','+p.l+')';cx.fillRect(p.x,p.y,3,3)}}
+  cx.globalAlpha=1;
+  for(let i=R.length-1;i>=0;i--){const q=R[i];q.r+=11;q.l-=.025;if(q.l<=0){R.splice(i,1);continue}cx.strokeStyle='rgba('+q.c+','+q.l+')';cx.lineWidth=4;cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.283);cx.stroke()}
+  for(let i=BL.length-1;i>=0;i--){const b=BL[i];b.l-=.07;if(b.l<=0){BL.splice(i,1);continue}
+    cx.beginPath();b.pts.forEach((p,j)=>j?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.shadowBlur=24;cx.shadowColor='#7ab8ff';cx.strokeStyle='rgba(120,180,255,'+b.l+')';cx.lineWidth=5;cx.stroke();cx.strokeStyle='rgba(255,255,255,'+b.l+')';cx.lineWidth=2;cx.stroke();cx.shadowBlur=0}
+  requestAnimationFrame(loop)})();
+const mid=()=>[innerWidth/2,innerHeight/2];
+
+/* ---------- cenas ---------- */
+function go(n){scene=n;if(n===0)$$('.nm span,.nm,.hn,.x,#s0 .sub,#go').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});$$('.sc').forEach((s,i)=>s.classList.toggle('on',i===n));whoosh();
+  if(n===1)countdown();if(n===3)chart();if(n===4)writeLetter();if(n===5)finale()}
+$$('[data-next]').forEach(b=>b.onclick=()=>{au();go(+b.dataset.next)});
+
+async function countdown(){const c=$('#cn');
+  for(const t of ['3','2','1']){c.textContent=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');thump();shake();ring(...mid());await wait(900)}
+  c.textContent='GO';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');bolt(innerWidth*.2,0,innerWidth*.8,innerHeight);bolt(innerWidth*.85,0,innerWidth*.15,innerHeight);shake();await wait(900);go(2)}
+
+$('#cupb').onclick=async()=>{const c=$('#cupb');if(c.classList.contains('open'))return;c.classList.add('open');whoosh();ring(...mid(),'230,194,90');await wait(450);ring(...mid());chime();sparks(...mid(),130);shake();$('#hint').textContent='Seu Nen explodiu: nível máximo! 💚';await wait(2400);go(3)};
+
+/* ficha de Nen: gráfico hexagonal */
+const AX=[['Lealdade',100],['Humor',92],['Coragem',96],['Carinho',100],['Esperteza',84],['Aura',100]];
+const pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return[150+r*Math.cos(a),150+r*Math.sin(a)]};
+(function(){let g='',l='';[.33,.66,1].forEach(k=>g+='<polygon class="g" points="'+[0,1,2,3,4,5].map(i=>pt(i,105*k).join(',')).join(' ')+'"/>');
+  AX.forEach((a,i)=>{const[x,y]=pt(i,105),[lx,ly]=pt(i,128);g+='<line class="g" x1="150" y1="150" x2="'+x+'" y2="'+y+'"/>';l+='<text x="'+lx+'" y="'+(ly+4)+'">'+a[0]+'</text><text class="v" id="v'+i+'" x="'+lx+'" y="'+(ly+19)+'">0</text>'});
+  $('#grid').innerHTML=g;$('#lab').innerHTML=l})();
+async function chart(){const poly=$('#poly');$('#nt').textContent='Medindo seu Nen…';$('#b3').style.opacity=0;$('#b3').style.pointerEvents='none';
+  const st=performance.now(),D=2600;
+  await new Promise(res=>{(function f(now){const k=Math.min(1,(now-st)/D),e=1-Math.pow(1-k,3);
+    poly.setAttribute('points',AX.map((a,i)=>pt(i,105*a[1]/100*e).join(',')).join(' '));AX.forEach((a,i)=>$('#v'+i).textContent=Math.round(a[1]*e));if((k*20|0)%2===0)tick();k<1?requestAnimationFrame(f):res()})(st)});
+  chime();sparks(innerWidth/2,innerHeight/2.4,80);ring(...mid());
+  $('#nt').textContent='Resultado: amiga rara, com Nen máximo em Lealdade, Carinho e Aura 💚';
+  $('#b3').style.opacity=1;$('#b3').style.pointerEvents='auto'}
+
+/* carta */
+const LT=['Feliz aniversário, Hellen! 💚','Hoje o mundo comemora uma das pessoas mais raras que eu conheço, e eu tive a sorte de ser sorteado pra ser seu amigo.','Você deixa tudo mais leve. Quando o dia pesa, você me faz rir, e até a coisa mais boba vira aventura com você.','Se a vida fosse Hunter × Hunter, você seria a que ninguém esperava e acabou sendo a mais importante do grupo: a lealdade do Killua, a coragem do Gon e um Nen que ilumina qualquer lugar onde você chega.','Desejo conquistas grandes, dias tranquilos e risadas de chorar. Pode contar comigo pra qualquer missão. Amizade como a nossa não tem data de validade.','Com todo o carinho do mundo.'];
+let wrote=false;
+async function typeInto(el,txt,sp){el.classList.add('cur');for(let i=0;i<txt.length;i++){el.textContent+=txt[i];if(i%3===0)tick();await wait(RM?0:sp)}el.classList.remove('cur')}
+async function writeLetter(){if(wrote)return;wrote=true;const box=$('#lt');box.textContent='';
+  for(let i=0;i<LT.length;i++){const p=document.createElement('p');if(i===LT.length-1)p.className='sg';box.appendChild(p);if(i===3){bolt(innerWidth*.1,0,innerWidth*.5,innerHeight*.5)}await typeInto(p,LT[i],26);box.scrollTop=box.scrollHeight;await wait(350)}
+  const b=$('#b4');b.style.opacity=1;b.style.pointerEvents='auto'}
+
+/* final */
+let fz=0;
+async function finale(){const id=++fz,el=$('#fin'),lw=$('#lw');el.textContent='';lw.classList.remove('in');{const w=lw.offsetWidth+12,h=lw.offsetHeight+12,c=$('#ch'),r=c.firstElementChild;c.setAttribute('width',w);c.setAttribute('height',h);c.setAttribute('viewBox','0 0 '+w+' '+h);r.setAttribute('x',3);r.setAttribute('y',3);r.setAttribute('width',w-6);r.setAttribute('height',h-6)}$('#stamp').classList.remove('hit');melody();
+  await wait(500);if(id!==fz)return;lw.classList.add('in');whoosh();
+  await wait(1100);if(id!==fz)return;$('#stamp').classList.add('hit');thump();shake();chime();ring(...mid(),'230,194,90');cards(innerWidth/2,innerHeight/2,70);sparks(innerWidth/2,innerHeight/2,120);bolt(innerWidth*.15,0,innerWidth*.4,innerHeight*.45);bolt(innerWidth*.85,0,innerWidth*.6,innerHeight*.45);
+  await typeInto(el,'Feliz aniversário!',60);if(id!==fz)return;
+  for(let i=0;i<6;i++){await wait(550);if(id!==fz)return;sparks(innerWidth*(.15+Math.random()*.7),innerHeight*(.1+Math.random()*.4),70);cards(innerWidth*(.2+Math.random()*.6),innerHeight*.3,14);tone(500+Math.random()*900,0,.2,'triangle',.08,200);noise(.25,2400,180,.25)}}
+
+/* início */
+$('#go').onclick=()=>{au();pad();$('#mute').hidden=false;thump();bolt(innerWidth*.2,0,innerWidth*.7,innerHeight*.6);cards(...mid(),40);shake();setTimeout(()=>go(1),700)};
+$('#re').onclick=()=>{fz++;wrote=false;$('#cupb').classList.remove('open');$('#hint').textContent='Toque no copo para liberar seu Nen';$('#b4').style.opacity=0;$('#b4').style.pointerEvents='none';go(0)};
+</script>
+</body>
+</html>
